@@ -25,10 +25,6 @@ function scrollTo(href) {
   }
 }
 
-// ─── Navbar 'menu' ─────────────────────────────────────────────────
-// Barra minimal en todas las resoluciones: solo el logo (foco visual,
-// escala al abrir) y un botón circular de menú. La navegación vive en un
-// panel desplegable tipo grid — misma lógica en desktop y mobile.
 export function NavbarMenu() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen]         = useState(false)

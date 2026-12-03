@@ -1,10 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-// Compacto de YouTube a todo el ancho, arriba de los reels por temporada
-// (modelo C6 · Compacto + Temporadas del kit claro).
-// Muestra la portada con el título grande y el play rojo; al tocarla carga el
-// reproductor de youtube-nocookie con autoplay (YouTube no se carga antes).
-// Datos: playerData.highlight = { youtubeId, title, eyebrow, source, season, cover, coverPos }
-// ─────────────────────────────────────────────────────────────
 import { useState } from 'react'
 import { Box, Flex, Text, Image } from '@chakra-ui/react'
 import { FaPlay } from 'react-icons/fa'

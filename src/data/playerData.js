@@ -177,10 +177,10 @@ export const playerData = {
   // Compacto de YouTube arriba de los reels (si no hay youtubeId, no se muestra)
   highlight: {
     youtubeId: 'RiYFJIZJKVE',
-    title: 'Compacto Luis Ramos',
-    eyebrow: 'Compacto oficial',
+    title: 'Compacto ',
+    eyebrow: 'highlights',
     source: 'LED Sports',
-    season: 'Alianza Lima · Temporada 2026',
+    season: "Temporadas '25 / '26",
     cover: image13,
     coverPos: '50% 22%',
   },

@@ -110,7 +110,7 @@ export function NavbarSplit() {
         borderBottom="1px solid"
         borderColor={scrolled ? 'brand.amberLight' : 'transparent'}
         boxShadow={scrolled ? '0 8px 30px rgba(0,0,0,0.35)' : 'none'}
-        transition="background 0.35s, border-color 0.35s, box-shadow 0.35s"
+
       >
         <Flex
           align="center"
