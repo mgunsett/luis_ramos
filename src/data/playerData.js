@@ -174,6 +174,17 @@ export const playerData = {
   ],
 
   // Videos "Temporadas": year = año del video (va gigante), club y clubLogo arriba del reel
+  // Compacto de YouTube arriba de los reels (si no hay youtubeId, no se muestra)
+  highlight: {
+    youtubeId: 'RiYFJIZJKVE',
+    title: 'Compacto Luis Ramos',
+    eyebrow: 'Compacto oficial',
+    source: 'LED Sports',
+    season: 'Alianza Lima · Temporada 2026',
+    cover: image13,
+    coverPos: '50% 22%',
+  },
+
   videos: [
     
     {

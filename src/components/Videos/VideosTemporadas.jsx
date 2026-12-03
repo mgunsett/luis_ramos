@@ -2,12 +2,13 @@ import { useRef, useEffect, useState } from 'react'
 import { Box, Flex, Grid, Text, Image, AspectRatio, Portal } from '@chakra-ui/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FiX } from 'react-icons/fi'
-import { FaPlay } from 'react-icons/fa'
+import { FaPlay, FaInstagram } from 'react-icons/fa'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { playerData } from '../../data/playerData'
 import useScrubReveal from '../../hooks/useScrubReveal'
+import HighlightCompacto from './HighlightCompacto'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -58,7 +59,7 @@ function SeasonVideo({ video, onOpen }) {
           aria-hidden="true"
           fontFamily="heading"
           fontWeight="bold"
-          fontSize={{ base: '96px', md: 'clamp(90px, 10vw, 150px)' }}
+          fontSize={{ base: '72px', md: 'clamp(56px, 8vw, 124px)' }}
           lineHeight={0.78}
           color="transparent"
           sx={{ WebkitTextStroke: '1.5px var(--chakra-colors-brand-amber)' }}
@@ -68,7 +69,7 @@ function SeasonVideo({ video, onOpen }) {
         </Text>
         <Box textAlign="right">
           {video.clubLogo && <Image src={video.clubLogo} alt={`Escudo de ${video.club}`} boxSize="40px" objectFit="contain" ml="auto" />}
-          <Text mt={2} fontSize="11px" letterSpacing="0.2em" color="brand.gray" textTransform="uppercase">{video.club}</Text>
+          <Text mt={2} fontSize={{ base: '11px', md: '10px', lg: '11px' }} letterSpacing={{ base: '0.2em', md: '0.12em', lg: '0.2em' }} whiteSpace="nowrap" color="brand.gray" textTransform="uppercase">{video.club}</Text>
         </Box>
       </Flex>
 
@@ -86,7 +87,7 @@ function SeasonVideo({ video, onOpen }) {
         bg="black"
         textAlign="left"
         sx={{
-          aspectRatio: { base: '4 / 4.4', md: '4 / 5' },
+          aspectRatio: { base: '4 / 4.6', md: '4 / 5' },
           '&:focus-visible': { outline: '2px solid', outlineColor: 'brand.dorado', outlineOffset: '4px' },
           '@media (hover: hover) and (pointer: fine)': {
             '&:hover img.cover': { transform: 'scale(1.05)' },
@@ -114,6 +115,7 @@ function SeasonVideo({ video, onOpen }) {
 
 export default function VideosSection() {
   const videos = playerData.videos
+  const instagram = playerData.socialMedia?.find((s) => s.label === 'Instagram')
 
   const wrapRef = useRef(null)
 
@@ -143,7 +145,8 @@ export default function VideosSection() {
         }
       )
 
-      const cards = gsap.utils.toArray('[data-season]', wrapRef.current)
+      // Una sola entrada coordinada: primero el compacto y después las columnas de temporadas
+      const cards = gsap.utils.toArray('[data-highlight], [data-season]', wrapRef.current)
       if (reduced) {
         gsap.set(cards, { autoAlpha: 1, y: 0 })
       } else {
@@ -190,22 +193,68 @@ export default function VideosSection() {
 
       <Box maxW="1400px" mx="auto" position="relative" zIndex={1}>
         {/* ── Header ── */}
-        <Flex direction="column" align="flex-start" justify="flex-start" ref={headerRef} mb={{ base: 8, md: 12 }}>
-          <Text fontFamily='mono' fontSize="11px" fontWeight="bold" color="brand.dorado" textTransform="uppercase" letterSpacing="0.28em">
-            Highlights por temporada
-          </Text>
-          <Text as="h2" fontFamily='heading' fontWeight="bold" fontSize={{ base: '4xl', lg: '5xl' }} color="brand.amber" lineHeight={1}>
-            Videos
-          </Text>
+        <Flex ref={headerRef} align="flex-end" justify="space-between" gap={6} mb={{ base: 8, md: 12 }}>
+          <Box>
+            <Text fontFamily='mono' fontSize="11px" fontWeight="bold" color="brand.dorado" textTransform="uppercase" letterSpacing="0.28em">
+              Highlights por temporada
+            </Text>
+            <Text as="h2" fontFamily='heading' fontWeight="bold" fontSize={{ base: '4xl', lg: '5xl' }} color="brand.amber" lineHeight={1}>
+              Videos
+            </Text>
+          </Box>
+          {playerData.highlight?.youtubeId && (
+            <Flex display={{ base: 'none', md: 'flex' }} align="center" gap="10px" fontSize="11px" fontWeight="bold" letterSpacing="0.24em" textTransform="uppercase" color="brand.gray">
+              <Box boxSize="8px" borderRadius="full" bg="brand.dorado" />
+              Compacto en YouTube + reels
+            </Flex>
+          )}
         </Flex>
 
         {/* ── Temporadas: un video por año, con el escudo del club ── */}
-        <Grid ref={wrapRef} templateColumns={{ base: '1fr', md: `repeat(${Math.min(videos.length, 3)}, 1fr)` }} gap={{ base: 10, md: 7 }}
-          sx={{ '& > [data-season]:first-of-type .season-year': { color: 'brand.amber', WebkitTextStroke: 0 } }}>
-          {videos.map((v) => (
-            <SeasonVideo key={v.id} video={v} onOpen={setOpenVideo} />
-          ))}
-        </Grid>
+        <Box ref={wrapRef}>
+          {/* ── Compacto de YouTube ── */}
+          <HighlightCompacto />
+
+          {playerData.highlight?.youtubeId && (
+            <Flex align="center" justify="space-between" gap={4} mt={{ base: 11, md: 16 }} mb={{ base: 5, md: 6 }}>
+              <Flex align="center" gap="10px" fontSize="11px" fontWeight="bold" letterSpacing={{ base: '0.18em', md: '0.28em' }} textTransform="uppercase" color="brand.amber">
+                <Box as={FaInstagram} fontSize="18px" color="brand.dorado" />
+                Reels por temporada
+              </Flex>
+              {instagram && (
+                <Box as="a" href={instagram.url} target="_blank" rel="noopener noreferrer" whiteSpace="nowrap"
+                     fontSize="11px" fontWeight="bold" letterSpacing="0.22em" textTransform="uppercase" color="brand.dorado"
+                     sx={{ '&:focus-visible': { outline: '2px solid', outlineColor: 'brand.dorado', outlineOffset: '3px' } }}>
+                  {instagram.handle} →
+                </Box>
+              )}
+            </Flex>
+          )}
+
+          {/* ── Temporadas: un video por año, con el escudo del club (en mobile, carrusel con snap) ── */}
+          <Grid
+            templateColumns={{ base: 'none', md: `repeat(${Math.min(videos.length, 3)}, 1fr)` }}
+            gap={{ base: 3.5, md: 7 }}
+            sx={{
+              '& > [data-season]:first-of-type .season-year': { color: 'brand.amber', WebkitTextStroke: 0 },
+              '@media (max-width: 47.99em)': {
+                display: 'flex',
+                overflowX: 'auto',
+                scrollSnapType: 'x mandatory',
+                scrollPaddingInline: '20px',
+                mx: '-20px',
+                px: '20px',
+                scrollbarWidth: 'none',
+                '&::-webkit-scrollbar': { display: 'none' },
+                '& > [data-season]': { flex: '0 0 78%', minWidth: 0, scrollSnapAlign: 'start' },
+              },
+            }}
+          >
+            {videos.map((v) => (
+              <SeasonVideo key={v.id} video={v} onOpen={setOpenVideo} />
+            ))}
+          </Grid>
+        </Box>
       </Box>
 
       {/* ── Modal fullscreen (embed de Instagram), en un portal para quedar sobre el navbar ── */}
