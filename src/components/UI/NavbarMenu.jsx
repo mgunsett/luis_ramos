@@ -97,8 +97,7 @@ export function NavbarMenu() {
         backdropFilter={scrolled && !open ? 'blur(12px) saturate(140%)' : 'none'}
         borderBottom="1px solid"
         borderColor={scrolled && !open ? 'brand.amberLight' : 'transparent'}
-        transition="background 0.35s, border-color 0.35s"
-      >
+              >
         <Grid
           templateColumns={{ base: '1fr auto', md: '1fr auto 1fr' }}
           alignItems="center"
